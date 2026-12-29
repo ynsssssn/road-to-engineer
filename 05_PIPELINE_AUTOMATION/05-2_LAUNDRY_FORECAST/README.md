@@ -1,4 +1,4 @@
-# 🧺 01-2. Laundry Forecast — Prophet 기반 세탁 물량 수요 예측 자동화
+# 🧺 05-2. Laundry Forecast — Prophet 기반 세탁 물량 수요 예측 자동화
 
 ---
 

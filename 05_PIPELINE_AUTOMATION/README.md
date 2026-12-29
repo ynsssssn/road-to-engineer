@@ -1,4 +1,4 @@
-# 🤖 01. MLOps — 서버리스 ML 파이프라인 구축 및 신뢰성 확보
+# ⚙️ 05. 파이프라인 자동화 · ML 서빙 — 서버리스 배치와 신뢰성 확보
 
 세탁 서비스 운영에 필요한 두 가지 머신러닝 파이프라인(유저 클러스터링, 수요 예측)을
 AWS Lambda 기반 서버리스 환경에서 자동화하고, 그 결과를 Google Sheets 대시보드로
@@ -12,32 +12,32 @@ AWS Lambda 기반 서버리스 환경에서 자동화하고, 그 결과를 Googl
 
 ## 📂 하위 프로젝트
 
-### [01-1. User Clustering](./01-1_USER_CLUSTERING)
+### [01-1. User Clustering](./05-1_USER_CLUSTERING)
 `GMM` `AIC 기반 K 자동탐색` `MLOps`
 
 VIP 고객 이탈 방어를 위해 GMM(Gaussian Mixture Model) 기반 유저 클러스터링 파이프라인을
 구축하고, 결과를 CRM(Braze) 및 현장 오퍼레이션 시스템에 리버스 ETL로 연동했습니다.
 
-### [01-2. Laundry Forecast](./01-2_LAUNDRY_FORECAST)
+### [01-2. Laundry Forecast](./05-2_LAUNDRY_FORECAST)
 `Prophet` `외부 API 연동` `시계열 예측`
 
 기상청 API와 사내 물량 데이터를 결합한 Prophet 기반 수요 예측 파이프라인으로,
 YoY 방식 대비 예측 오차를 약 70% 감소시켰습니다.
 
-### [01-3. GAS Data Pipeline](./01-3_GAS_DATA_PIPELINE)
+### [01-3. GAS Data Pipeline](./05-3_GAS_DATA_PIPELINE)
 `AWS Lambda` `Google Apps Script` `비용 절감`
 
 Snowflake의 리텐션·코호트 지표를 유료 SaaS 없이 서버리스로 Google Sheets에 자동
 연동하여, 연간 약 1,400만 원의 구독 비용을 절감했습니다.
 
-### [01-4. Pipeline Alert Monitoring](./01-4_PIPELINE_ALERT_MONITORING)
+### [01-4. Pipeline Alert Monitoring](./05-4_PIPELINE_ALERT_MONITORING)
 `Slack Webhook` `사전 감지형 DQ 모니터링`
 
 위 세 파이프라인이 "에러 없이 실행됐다"와 "결과가 정상이다"가 다르다는 걸 운영하며
 깨닫고, 실행 성공 여부뿐 아니라 결과 데이터 자체의 이상치까지 감지해 Slack으로
 알리는 공통 모니터링 체계를 구축했습니다.
 
-### [01-5. Data Retention Compliance](./01-5_DATA_RETENTION_COMPLIANCE)
+### [01-5. Data Retention Compliance](./05-5_DATA_RETENTION_COMPLIANCE)
 `PyMySQL` `개인정보보호` `ISMS`
 
 ISMS 인증 심사 대응을 위해, 탈퇴 회원의 결제 내역을 5년간 보존 후 개인정보만 마스킹하는

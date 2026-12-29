@@ -1,4 +1,4 @@
-# 📊 02. AI 기반 데이터 접근성 — 교육부터 Text-to-SQL, MCP까지
+# 📊 01. AI 기반 데이터 접근성 — 교육부터 Text-to-SQL, MCP까지
 
 ---
 
@@ -93,7 +93,7 @@ Snowflake MCP는 이미 만들어진 서버를 연동한 것이었다면, 다음
 확인해야 했기 때문에, AWS Lambda(Python)로 기상청 API를 감싼 MCP 서버를 만들어 사내
 Claude에서 대화로 날씨를 조회할 수 있게 했습니다. 공개 엔드포인트라 설계 단계부터
 정보보호팀과 보안 조건을 맞췄습니다. 상세 내용은
-[03_Weather_MCP_Server](./03_Weather_MCP_Server)에 정리했습니다.
+[03_Weather_MCP_Server](./01-3_WEATHER_MCP)에 정리했습니다.
 
 ### 3. 프로젝트 성과
 
@@ -146,7 +146,7 @@ graph TD
 추론할 수 없는 영역이었습니다. 이 매칭 규칙(`laundry_plan_item` × `wash_item`을
 `subtract_category` 기준으로 JOIN)을 명세서에 명시적으로 정의해 추가했습니다.
 
-> 해당 로직을 반영한 시맨틱 모델 예시는 [`wash_item_subscription_matching_model.yaml`](./02_Text_to_SQL_Agent/wash_item_subscription_matching_model.yaml)에 정리되어 있습니다.
+> 해당 로직을 반영한 시맨틱 모델 예시는 [`wash_item_subscription_matching_model.yaml`](./01-2_TEXT_TO_SQL/wash_item_subscription_matching_model.yaml)에 정리되어 있습니다.
 
 이런 규칙을 전사 공지 형태로 배포하는 방법도 있었지만, 특히 재무·경영지원 팀처럼
 쿼리·데이터 리터러시가 상대적으로 낮은 부서는 이 조인 규칙을 스스로 활용하기 어려웠습니다.
@@ -193,4 +193,4 @@ graph TD
 ## ➡️ 이어지는 프로젝트
 
 이 프로젝트로 자연어 조회의 **문을 열었습니다.** 사용자가 늘면서 비용과 접근 통제가
-동시에 과제가 됐고, 그 문제를 다룬 과정은 [06. AI 데이터 조회 게이트웨이](../06_AI_DATA_GATEWAY)에 정리했습니다.
+동시에 과제가 됐고, 그 문제를 다룬 과정은 [02. AI 데이터 조회 게이트웨이](../02_AI_DATA_GATEWAY)에 정리했습니다.
