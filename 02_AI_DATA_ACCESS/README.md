@@ -187,3 +187,10 @@ graph TD
 ## 🛠️ Tech Stack
 
 `Snowflake Cortex Analyst` `Snowflake Autopilot` `Snowflake Intelligence` `Claude` `MCP` `AWS Lambda` `SQL`
+
+---
+
+## ➡️ 이어지는 프로젝트
+
+이 프로젝트로 자연어 조회의 **문을 열었습니다.** 사용자가 늘면서 비용과 접근 통제가
+동시에 과제가 됐고, 그 문제를 다룬 과정은 [06. AI 데이터 조회 게이트웨이](../06_AI_DATA_GATEWAY)에 정리했습니다.

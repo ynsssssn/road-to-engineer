@@ -1,38 +1,25 @@
+# [SECURITY NOTICE]
+# 데이터베이스명은 환경변수로 분리했고, 테이블 목록은 이 리포에 공개한 모델과
+# 테스트가 실제로 참조하는 것만 남겼습니다.
+# 실제 프로젝트는 26개 테이블을 소스로 사용합니다.
+
 version: 2
 
 sources:
   - name: service_db
-    database: SERVICE_DB
+    database: "{{ env_var('DBT_SOURCE_DATABASE', 'MASKED_DB') }}"
     schema: PUBLIC
     tables:
       - name: subscription_payment
+        description: 구독 요금제 결제·취소 원장
         config:
           loaded_at_field: created_at
           freshness:
             warn_after: { count: 24, period: hour }
             error_after: { count: 48, period: hour }
-      - name: cmc_product_order
-      - name: cmc_product_order_items
-      - name: dw_wash_item_detail_mart
-      - name: service_coupon_promotion
-      - name: service_point
-      - name: service_point_log
-      - name: service_receipt_order
-      - name: service_receipt_order_item
-      - name: laundry_category
-      - name: laundry_plan
-      - name: lsf_factory_info
-      - name: marketing_monthly_retention
-      - name: marketing_monthly_retention_policy
-      - name: provision_type
-      - name: statistics_laundry_plan
-      - name: subscription
-      - name: subscription_order
+
+      # 아래 둘은 relationships 테스트의 참조 대상으로만 사용합니다.
       - name: user
-      - name: user_service_coupon_promotion
+        description: 유저 마스터 (참조 무결성 검증용)
       - name: wash
-      - name: wash_item
-      - name: aws_resource
-      - name: ai_laundry_calculation_image
-      - name: ai_laundry_calculation_item
-      - name: ai_laundry_calculation
+        description: 세탁 신청 (참조 무결성 검증용)

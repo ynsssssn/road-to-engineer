@@ -8,4 +8,8 @@ __pycache__/
 # 비밀키 및 환경변수 파일
 .env
 *.pem
-secrets.json.DS_Store
+*.p8
+secrets.json
+
+# 백업 파일
+*.bak
