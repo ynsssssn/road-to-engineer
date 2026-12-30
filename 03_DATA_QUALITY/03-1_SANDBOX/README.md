@@ -14,8 +14,7 @@ PR로 반영**했고, 운영 데이터에서 발견한 271건의 원인을 git �
 
 이 프로젝트를 처음부터 "dbt를 도입해야겠다"는 확신으로 시작한 건 아니었습니다.
 
-사내 유일한 데이터 담당자로서, Snowflake Cortex Analyst용 시맨틱 모델(YAML)을
-직접 만들어 Text-to-SQL 환경을 구축했고, 신규 입사자가 오면 이 YAML을 각자 쓰는
+Snowflake Cortex Analyst용 시맨틱 모델(YAML)을 직접 만들어 Text-to-SQL 환경을 구축했고, 신규 입사자가 오면 이 YAML을 각자 쓰는
 LLM 에이전트(Claude, ChatGPT 등)에 넣어서 스키마를 파악하도록 안내해왔습니다.
 처음엔 잘 작동했지만, 시간이 지날수록 두 가지 불편함이 누적됐습니다.
 
