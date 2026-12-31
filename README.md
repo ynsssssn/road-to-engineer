@@ -17,11 +17,12 @@
 식별하도록 고쳐 과거분까지 복구했습니다. 제가 만든 테스트의 오탐 225건도 함께 고쳤습니다.
 
 ### [02. 배치 파이프라인](./02_PIPELINE_AUTOMATION)
-`Python` `AWS Lambda` `Docker` `외부 API`
+`Airbyte (CDC)` `Airflow` `Python` `AWS Lambda` `외부 API`
 
-기상청 API와 Snowflake에서 데이터를 가져와 가공·적재하는 배치 다섯 가지입니다. 실행이
-성공해도 결과가 틀릴 수 있어서, 행 수 급감·음수·급변을 검사해 Slack으로 알리는 단계를
-따로 만들었습니다.
+운영 DB를 Snowflake로 옮기는 적재에서 6개월간 난 실패 39건 중 **32건이 한 계열의 오류**임을
+찾아, 그 오류로 멈춘 커넥션만 자동으로 복구하게 했습니다. "성공"으로 끝났지만 데이터가
+들어오지 않던 장애도 찾아 복구했습니다([02-6](./02_PIPELINE_AUTOMATION/02-6_INGESTION_RECOVERY)).
+기상청 API 수집, 수요 예측 등 배치 다섯 가지도 함께 운영합니다.
 
 ### [03. 운영 DB 운영](./03_DB_OPERATIONS)
 `MSSQL` `MariaDB` `S3` `로그 쉬핑`
@@ -31,17 +32,17 @@
 전환했고, 매일 06시에 반복되던 장애의 원인을 3년 된 백업 배치에서 찾았습니다.
 
 ### [04. AI 데이터 조회 게이트웨이](./04_AI_DATA_GATEWAY)
-`MCP` `Kubernetes (EKS)` `ArgoCD` `Masking Policy`
+`MCP` `Kubernetes (EKS)` `Masking Policy`
 
-AI가 사내 데이터를 조회할 때 볼 수 있는 범위를 역할과 컬럼 마스킹(약 700개)으로
-제한했습니다. 테이블이 재생성되면 사라지는 마스킹은 dbt `post_hook`과 Airflow 검증으로
+AI가 사내 데이터를 조회할 때 볼 수 있는 범위를 정보보호팀과 정하고, 역할과 컬럼
+마스킹(약 700개)으로 제한했습니다. 테이블이 재생성되면 사라지는 마스킹은 dbt `post_hook`과 Airflow 검증으로
 자동 복구합니다. 게이트웨이는 EKS에 배포했고 사용자 공개를 준비하고 있습니다.
 
 ### [05. AI 기반 데이터 접근성](./05_AI_DATA_ACCESS)
 `Text-to-SQL` `MCP 서버` `Snowflake Cortex`
 
-SQL 교육으로 시작해 자연어로 데이터를 조회하는 환경까지 만들었습니다. 단순 추출 요청이
-주 24회에서 6회로 줄었고, 기상청 API를 감싼 MCP 서버를 직접 구현해 사내에 배포했습니다.
+SQL 교육으로 시작해 자연어로 데이터를 조회하는 환경까지 만들었습니다. 개인정보가 없는
+단순 추출 요청이 주 24회에서 월 2건으로 줄었고, 기상청 API를 감싼 MCP 서버를 직접 구현해 사내에 배포했습니다.
 
 ---
 
@@ -59,8 +60,9 @@ SQL 교육으로 시작해 자연어로 데이터를 조회하는 환경까지 �
 | ⑤ | **01-1. dbt 샌드박스** | 손으로 관리하던 데이터 명세가 실제와 맞는지 검증할 방법이 필요했습니다 |
 | ⑥ | **01-2. 운영 병행 검증** | 샌드박스 결과를 운영 지표와 대조하며 정확도를 좁혔습니다 |
 | ⑦ | **03. 운영 DB 운영** | 조회 트래픽이 운영 DB를 흔드는 문제를 풀어야 했습니다 |
-| ⑧ | **04. AI 데이터 게이트웨이** | ④에서 연 조회 환경의 비용과 접근 범위를 통제해야 했습니다 |
-| ⑨ | **01. 운영 배치에 테스트 반영** | ⑤에서 만든 검증 규칙을 매일 자동으로 실행하게 했습니다 |
+| ⑧ | **02-6. 적재 재설계와 자동 복구** | 적재가 자주 끊기고 아침 실적에 전날 값이 빠졌습니다 |
+| ⑨ | **04. AI 데이터 게이트웨이** | ④에서 연 조회 환경의 비용과 접근 범위를 통제해야 했습니다 |
+| ⑩ | **01. 운영 배치에 테스트 반영** | ⑤에서 만든 검증 규칙을 매일 자동으로 실행하게 했습니다 |
 
 </details>
 
@@ -68,8 +70,8 @@ SQL 교육으로 시작해 자연어로 데이터를 조회하는 환경까지 �
 
 ## 🛠️ Tech Stack
 
-**데이터 / 웨어하우스** `Snowflake` `dbt` `MSSQL` `MariaDB` `SQL`
-**파이프라인 / 인프라** `Airflow` `AWS Lambda` `Docker` `Kubernetes (EKS)` `ArgoCD` `AWS Secrets Manager`
+**데이터 / 웨어하우스** `Snowflake` `dbt` `Airbyte` `MSSQL` `MariaDB` `SQL`
+**파이프라인 / 인프라** `Airflow` `AWS Lambda` `Docker` `Kubernetes (EKS)` `AWS Secrets Manager`
 **AI / ML** `MCP` `Prophet` `scikit-learn`
 **기타** `Python` `PyMySQL` `Google Apps Script` `Slack API` `OAuth/JWT`
 
