@@ -1,4 +1,4 @@
-# 📊 05-3. GAS Data Pipeline — Snowflake to Google Sheets 서버리스 자동화
+# 📊 02-2. GAS Data Pipeline — Snowflake to Google Sheets 서버리스 자동화
 
 > **"SaaS 연간 1,400만 원 구독 비용을 100% 절감하고, 리텐션/코호트 지표의 실시간 연동
 > 파이프라인을 구축한 서버리스 프로젝트입니다."**
