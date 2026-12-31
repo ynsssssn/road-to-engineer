@@ -68,6 +68,7 @@ tables:
       고객이 실제로 세탁을 맡긴 품목별 상세 내역입니다. 자유이용 건은 SUBTRACT_TYPE이
       없고 즉시 결제되지만, 구독 요금제 건은 SUBTRACT_TYPE='SUBTRACT'일 때만 세탁권이
       실제로 차감된 것으로 간주해야 합니다. 정상 건만 집계하려면 반드시
+      STATUS NOT IN (4, 17) 필터와 store_pg_id IS NULL 조건을 함께 적용해야 합니다.
     base_table:
       database: "[MASKED_DB]"
       schema: PUBLIC
@@ -89,6 +90,7 @@ tables:
         expr: SUBTRACT_CATEGORY
         data_type: VARCHAR
       - name: FACTORY_SEGMENTATION
+        description: "처리 공장 구분"
         expr: FACTORY_SEGMENTATION
         data_type: VARCHAR
     measures:
@@ -110,7 +112,7 @@ tables:
     facts:
       - name: valid_wash_filter
         description: "취소/미수거/부속품 건을 제외하는 필수 필터"
-        expr: "STATUS NOT IN (4, 17) AND STORE_PGI IS NULL AND LSF_CATEGORY_NAME != '세탁불가 부속품'"
+        expr: "STATUS NOT IN (4, 17) AND STORE_PG_ID IS NULL AND LSF_CATEGORY_NAME != '세탁불가 부속품'"
         labels:
           - filter
 
