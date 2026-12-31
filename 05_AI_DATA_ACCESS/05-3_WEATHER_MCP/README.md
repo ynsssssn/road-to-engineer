@@ -1,4 +1,4 @@
-# 🌦️ 기상청 날씨 MCP 서버 — 사내 Claude에서 대화로 날씨 조회
+# 🌦️ 05-3. 기상청 날씨 MCP 서버 — 사내 Claude에서 대화로 날씨 조회
 
 AWS Lambda(Python)로 원격 MCP(Model Context Protocol) 서버를 직접 구현해, 사내에서 쓰는
 Claude가 기상청 데이터를 바로 조회하도록 만든 프로젝트입니다. 앞 단계(Phase 4)의
