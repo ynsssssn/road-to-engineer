@@ -12,4 +12,4 @@ __pycache__/
 secrets.json
 
 # 백업 파일
-*.bak
+*.bak*
