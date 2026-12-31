@@ -75,8 +75,8 @@ SQL 교육으로 시작해 자연어로 데이터를 조회하는 환경까지 �
 **AI / ML** `MCP` `Prophet` `scikit-learn`
 **기타** `Python` `PyMySQL` `Google Apps Script` `Slack API` `OAuth/JWT`
 
-각 프로젝트 README에는 "왜 이걸 시작했나"부터 "어떤 트러블슈팅을 거쳤나"까지
-동일한 구조로 정리해두었습니다.
+각 프로젝트 README에 왜 시작했는지, 무엇을 바꿨는지, 어떤 문제를 겪고 배웠는지
+정리해두었습니다.
 
 ---
 
