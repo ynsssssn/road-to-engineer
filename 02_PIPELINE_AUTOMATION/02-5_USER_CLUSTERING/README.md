@@ -1,4 +1,4 @@
-# 👥 05-1. User Clustering — GMM 기반 유저 세그먼트 및 CRM 자동화
+# 👥 02-5. User Clustering — GMM 기반 유저 세그먼트 및 CRM 자동화
 
 ---
 
